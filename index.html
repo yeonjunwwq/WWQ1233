@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- 个人介绍单页网站 - 学生作业版 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 移动端适配关键标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 | 个人介绍网站</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 平滑滚动 */
+            scroll-behavior: smooth;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f8fcff; /* 极浅蓝背景 */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* 统一容器宽度，居中内容 */
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 区块通用标题样式 */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #2488d8;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background: #2488d8;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(36, 136, 216, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2488d8;
+        }
+        .nav-list {
+            display: flex;
+            gap: 35px;
+        }
+        .nav-list li a {
+            font-size: 16px;
+            color: #555;
+            transition: color 0.3s;
+        }
+        .nav-list li a:hover {
+            color: #2488d8;
+        }
+
+        /* 移动端导航隐藏，简易适配（学生作业简化版） */
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+            }
+            .nav-wrap {
+                justify-content: center;
+            }
+        }
+
+        /* ========== 1.个人简介区域 ========== */
+        .about {
+            background: #ffffff;
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .about-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #e6f3ff;
+        }
+        .about-text h3 {
+            font-size: 24px;
+            color: #2488d8;
+            margin-bottom: 15px;
+        }
+        .about-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        /* 手机端简介上下排列 */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-img {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        /* ========== 2.技能展示区域 ========== */
+        .skills {
+            background: #f0f8ff;
+        }
+        .skills-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .skill-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(36, 136, 216, 0.08);
+            transition: transform 0.3s;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+        .skill-card h4 {
+            font-size: 20px;
+            color: #2488d8;
+            margin: 15px 0 10px;
+        }
+        .skill-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ========== 3.项目作品区域 ========== */
+        .project {
+            background: #ffffff;
+        }
+        .project-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: #f8fcff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(36, 136, 216, 0.08);
+        }
+        .project-img {
+            height: 180px;
+            background: #cce5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2488d8;
+            font-size: 20px;
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-info h4 {
+            font-size: 19px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .project-info p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ========== 4.联系方式区域 ========== */
+        .contact {
+            background: #f0f8ff;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(36, 136, 216, 0.08);
+        }
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-item input,
+        .form-item textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cce5ff;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .form-item input:focus,
+        .form-item textarea:focus {
+            border-color: #2488d8;
+        }
+        textarea {
+            min-height: 120px;
+            resize: none;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2488d8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #1a72b9;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            background: #2488d8;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+        }
+        footer p {
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== 顶部导航栏 ========== -->
+    <header>
+        <div class="container nav-wrap">
+            <!-- 网站logo -->
+            <a href="#" class="logo">我的个人主页</a>
+            <!-- 导航菜单 -->
+            <ul class="nav-list">
+                <li><a href="#about">个人简介</a></li>
+                <li><a href="#skills">技能展示</a></li>
+                <li><a href="#project">项目作品</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ========== 个人简介板块 ========== -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">个人简介</h2>
+            <div class="about-content">
+                <!-- 头像占位，可替换成自己图片 -->
+                <img src="" alt="个人头像" class="about-img">
+                <div class="about-text">
+                    <h3>你好，我是XX</h3>
+                    <p>在校计算机专业学生，热爱前端网页开发，擅长HTML/CSS静态页面制作，喜欢简约清新的设计风格。</p>
+                    <p>平时课余时间自学网页设计，完成多个静态单页项目，注重页面响应式适配与代码整洁规范。</p>
+                    <p>学习态度认真，善于查阅文档解决问题，希望持续提升编程与页面设计能力。</p>
+                    <p>爱好：网页设计、阅读、摄影</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 技能展示板块 ========== -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">技能展示</h2>
+            <div class="skills-box">
+                <!-- 技能卡片1 -->
+                <div class="skill-card">
+                    <h4>HTML5</h4>
+                    <p>掌握语义化标签、表单、多媒体标签，规范页面结构</p>
+                </div>
+                <!-- 技能卡片2 -->
+                <div class="skill-card">
+                    <h4>CSS3</h4>
+                    <p>Flex/Grid布局、响应式、圆角阴影、过渡动画</p>
+                </div>
+                <!-- 技能卡片3 -->
+                <div class="skill-card">
+                    <h4>网页设计</h4>
+                    <p>简约页面排版、配色搭配、移动端适配设计</p>
+                </div>
+                <!-- 技能卡片4 -->
+                <div class="skill-card">
+                    <h4>代码规范</h4>
+                    <p>代码分层注释、整洁格式化，适合课程作业</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 项目作品板块 ========== -->
+    <section id="project" class="project">
+        <div class="container">
+            <h2 class="section-title">项目作品</h2>
+            <div class="project-box">
+                <!-- 项目1 -->
+                <div class="project-card">
+                    <div class="project-img">项目图片占位</div>
+                    <div class="project-info">
+                        <h4>校园新闻静态网页</h4>
+                        <p>纯HTML+CSS制作校园资讯页面，实现导航、图文列表、底部栏，适配手机端</p>
+                    </div>
+                </div>
+                <!-- 项目2 -->
+                <div class="project-card">
+                    <div class="project-img">项目图片占位</div>
+                    <div class="project-info">
+                        <h4>个人简历单页网站</h4>
+                        <p>清新简约简历页面，分简介、技能、经历模块，响应式布局</p>
+                    </div>
+                </div>
+                <!-- 项目3 -->
+                <div class="project-card">
+                    <div class="project-img">项目图片占位</div>
+                    <div class="project-info">
+                        <h4>商品展示静态页面</h4>
+                        <p>网格商品卡片布局，hover悬浮效果，浅蓝清新配色</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 联系方式板块 ========== -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <!-- 简易联系表单，无后端提交功能，作业够用 -->
+            <form class="contact-form">
+                <div class="form-item">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="请输入你的姓名">
+                </div>
+                <div class="form-item">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="请输入你的邮箱">
+                </div>
+                <div class="form-item">
+                    <label for="msg">留言内容</label>
+                    <textarea id="msg" placeholder="请输入想要说的话..."></textarea>
+                </div>
+                <button type="button" class="submit-btn">提交留言</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 个人个人主页 | 前端课程作业 | 纯HTML+CSS制作</p>
+        </div>
+    </footer>
+</body>
+</html>
